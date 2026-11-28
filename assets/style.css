@@ -308,13 +308,16 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 52px; 
 .page .faq details { color: var(--teal); }
 .page .faq details p a { color: inherit; }
 .page .check { display: grid; gap: 14px; width: 100%; max-width: 760px; }
+.page .steps { max-width: 760px; }
+.simple-page .contact__main { color: var(--teal); }
+.page .portrait { margin-bottom: 28px; justify-self: start; order: 0; }
 .page .check li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; padding: 18px 20px; background: rgb(255 255 255 / 0.06); border: 1px solid var(--teal-line); border-radius: var(--r-card); font-size: var(--text-ui); }
 .page .check .disc { color: #F48259; margin-top: 2px; }
 .page .cities { justify-content: flex-start; }
 .page .mrc dd { color: var(--teal-soft); }
 .page .actions .pill--ghost { border-color: var(--teal-soft); }
 .page .related { display: flex; flex-wrap: wrap; gap: 10px; }
-.page .related a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border: 1.5px solid var(--teal-soft); border-radius: var(--pill); font-size: var(--text-ui); text-decoration: none; }
+.page .related a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1.5px solid var(--teal-soft); border-radius: var(--pill); font-size: var(--text-ui); text-decoration: none; }
 .page .related a:hover { background: var(--white); color: var(--teal); border-color: var(--white); }
 .page .crumbs { font-size: var(--text-small); color: var(--teal-soft); }
 .page .crumbs a { color: inherit; }
@@ -324,3 +327,16 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 52px; 
 .simple .lede, .simple .note { max-width: min(46ch, 100%); }
 .more h2, .zone h2 { max-width: min(20ch, 100%); }
 .more .lede, .more .note, .page .lede, .zone__note { max-width: min(52ch, 100%); }
+
+/* Menu déroulant « Services » des pages de contenu (2026-11-21) */
+.bar__drop { position: relative; }
+.bar__drop summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; font-size: var(--text-ui); white-space: nowrap; border-radius: 8px; cursor: pointer; list-style: none; transition: background-color var(--dur) var(--ease); }
+.bar__drop summary::-webkit-details-marker { display: none; }
+.bar__drop summary:hover, .bar__drop[open] summary { background: var(--teal-2); }
+.bar__drop summary svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bar__drop[open] summary svg { rotate: 180deg; }
+.bar__drop ul { position: absolute; left: 0; top: calc(100% + 10px); z-index: 5; min-width: 17rem; padding: 8px; display: grid; gap: 2px; background: var(--white); color: var(--teal); border-radius: var(--r-card); box-shadow: var(--shadow); }
+.bar__drop ul a { display: flex; min-height: 46px; padding: 0 14px; }
+.bar__drop ul a:hover, .bar__drop ul a:focus-visible { background: var(--mist); }
+.bar__menu ul { max-height: calc(100svh - 96px); overflow-y: auto; }
+.bar__menu ul a.sub { min-height: 42px; padding-left: 32px; font-size: var(--text-small); }
