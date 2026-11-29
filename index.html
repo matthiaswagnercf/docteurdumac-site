@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Réparation Mac à domicile, de Joliette à Montréal</title>
+<title>Réparation Mac à domicile, de Joliette à Montréal | Docteur du Mac</title>
 <meta name="description" content="Technicien Mac à domicile ou à distance, aussi PC Windows. Joliette, Repentigny, Laval, Montréal, Rive-Sud. Docteur du Mac, 450 804-1818.">
 <link rel="canonical" href="https://docteurdumac.ca/">
 <link rel="alternate" hreflang="fr-CA" href="https://docteurdumac.ca/">
@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="Réparation Mac à domicile, de Joliette à Montréal">
+<meta property="og:site_name" content="Docteur du Mac">
 <meta property="og:description" content="Je répare votre Mac à domicile, de Lanaudière à Montréal. Prix annoncé avant de commencer.">
 <meta property="og:url" content="https://docteurdumac.ca/">
 <meta property="og:image" content="https://docteurdumac.ca/assets/og.png">
@@ -26,6 +27,18 @@
 <link rel="preload" href="assets/fonts/hanken-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://docteurdumac.ca/#site",
+  "url": "https://docteurdumac.ca/",
+  "name": "Docteur du Mac",
+  "alternateName": "docteurdumac.ca",
+  "inLanguage": ["fr-CA", "en-CA"],
+  "publisher": { "@id": "https://docteurdumac.ca/#entreprise" }
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -597,7 +610,7 @@
       var rt = f.querySelector("[name=_replyto]"); if (rt) { if (v("courriel")) { rt.disabled = false; rt.value = v("courriel"); } else { rt.disabled = true; } }
       var err = f.querySelector(".form__error"); if (err) err.hidden = true;
       fetch(f.action, { method: "POST", body: new FormData(f), headers: { "Accept": "application/json" } })
-        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); window.location.href = f.getAttribute("data-merci"); })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); try { sessionStorage.setItem("pw_demande", "1"); } catch (e) {} window.location.href = f.getAttribute("data-merci"); })
         .catch(function () { if (b) { b.removeAttribute("aria-busy"); b.disabled = false; } if (err) { err.hidden = false; err.focus(); } });
     });
   });
@@ -669,11 +682,26 @@
 </script>
 <script>
 (function () {
-  function ping(nom) {
+  var KEY = "pw_source", s = null, q = new URLSearchParams(location.search);
+  try { s = sessionStorage.getItem(KEY); } catch (e) {}
+  if (q.get("utm_source")) {
+    s = [q.get("utm_source"), q.get("utm_medium") || "", q.get("utm_campaign") || ""].join("/");
+  } else if (!s) {
+    var r = ""; try { r = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+    s = r && r !== location.hostname ? "ref:" + r : "direct";
+  }
+  try { sessionStorage.setItem(KEY, s); } catch (e) {}
+  var h = (s.indexOf("ref:") === 0 ? s.slice(4) : s.split("/")[0]).toLowerCase(), canal = "";
+  if (/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(h)) canal = "ia";
+  else if (/^(www\.)?(google|bing|duckduckgo|ecosia|qwant|startpage)\.[a-z.]+$|(^|\.)search\.(yahoo|brave)\.com$/.test(h)) canal = "recherche";
+  var SUIVIS = { appel: 1, courriel: 1, demande: 1 };
+  function cadre(chemin) {
     var i = document.createElement("iframe");
-    i.src = "/evenement/" + nom + ".html"; i.hidden = true; i.tabIndex = -1; i.setAttribute("aria-hidden", "true"); i.title = "mesure";
+    i.src = "/evenement/" + chemin + ".html"; i.hidden = true; i.tabIndex = -1; i.setAttribute("aria-hidden", "true"); i.title = "mesure";
     document.body.appendChild(i);
   }
+  function ping(nom) { cadre(nom); if (canal && SUIVIS[nom]) cadre(canal + "/" + nom); }
+  try { if (sessionStorage.getItem("pw_demande")) { sessionStorage.removeItem("pw_demande"); ping("demande"); } } catch (e) {}
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[href^='tel:'], a[href^='mailto:'], a[href^='sms:'], a[data-evenement]") : null;
     if (!a) return;
